@@ -6,7 +6,7 @@
 <title>空飛ぶ仏像</title>
 <meta name="description" content="お金を吸い込め！仏の力で天まで昇れ！ 仏像が賽銭・小判・硬貨を吸い込み、そのエネルギーで天へ昇っていく3Dブラウザゲーム">
 <meta name="theme-color" content="#1a0d04">
-<link rel="stylesheet" href="style.css?v=202611180742">
+<link rel="stylesheet" href="style.css?v=202612142218">
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
 </script>
@@ -56,7 +56,7 @@
       <button class="btn round" id="templeBtn" type="button" data-i18n="templeBtn">お寺</button>
       <button class="btn round" id="howBtn" type="button" data-i18n="howBtn">遊び方</button>
       <button class="btn round" id="soundBtn" type="button">♪ 音</button>
-      <button class="btn round" id="langBtn" type="button" data-i18n="langBtn">English</button>
+      <button class="btn round" id="langBtn" type="button">🌐 English</button>
     </div>
     <div class="best" id="bestTitle"></div>
     <!-- web-only -->
@@ -84,6 +84,13 @@
     </div>
         <p class="evo-line" data-i18n-html="storm"></p>
     <button class="btn gold-btn" id="howClose" type="button" data-i18n="close">閉じる</button>
+  </div>
+</section>
+
+<section id="langScr" class="screen hidden">
+  <div class="card">
+    <h2 class="gold">🌐</h2>
+    <div class="langs" id="langList"></div>
   </div>
 </section>
 
@@ -133,7 +140,7 @@
 </div>
 <script src="js/build-info.js"></script>
 <script src="js/ads-config.js"></script>
-<script src="js/ads.js?v=202611180742"></script>
-<script type="module" src="js/main.js?v=202611180742"></script>
+<script src="js/ads.js?v=202612142218"></script>
+<script type="module" src="js/main.js?v=202612142218"></script>
 </body>
 </html>

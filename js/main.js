@@ -4,10 +4,10 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { buildBuddha, buildSkin, makeCoinMesh, makeCrow, glowTexture, dotTexture } from './models.js?v=202611180742';
-import { World, UNIT_M, ALT_M, makeLightPillars } from './world.js?v=202611180742';
-import { t, lang, setLang, applyStatic } from './i18n.js?v=202611180742';
-import { AudioEngine } from './audio.js?v=202611180742';
+import { buildBuddha, buildSkin, makeCoinMesh, makeCrow, glowTexture, dotTexture } from './models.js?v=202612142218';
+import { World, UNIT_M, ALT_M, makeLightPillars } from './world.js?v=202612142218';
+import { t, lang, setLang, applyStatic, LANGS, CJK } from './i18n.js?v=202612142218';
+import { AudioEngine } from './audio.js?v=202612142218';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -371,7 +371,26 @@ function refreshBest() {
 }
 refreshBest();
 $('startBtn').addEventListener('click', () => { if (!audio.ready) return; audio.init(); withInterstitial(startGame); });
-$('langBtn').addEventListener('click', () => { setLang(lang === 'ja' ? 'en' : 'ja'); updateSoundBtns(); refreshBest(); if (audio.ready) $('startBtn').textContent = t('start'); hudCache = {}; });
+// 言語の選択：タイトルの 🌐 ボタンから 15 言語を選ぶ
+$('langList').innerHTML = LANGS.map(([c, n]) => `<button class="btn round" type="button" data-l="${c}" lang="${c === 'zh' ? 'zh-Hant' : c}" dir="${c === 'ar' ? 'rtl' : 'ltr'}">${n}</button>`).join('');
+$('langBtn').addEventListener('click', () => { $('langList').querySelectorAll('[data-l]').forEach((b) => b.classList.toggle('sel', b.dataset.l === lang)); show('langScr', true); });
+$('langList').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-l]'); if (!b) return;
+  setLang(b.dataset.l); updateSoundBtns(); refreshBest(); if (audio.ready) $('startBtn').textContent = t('start'); hudCache = {};
+  show('langScr', false); fitTexts();
+});
+// 言語によって長さが違う見出し・ボタンを、枠に収まるまで縮める
+function fitTexts() {
+  for (const el of document.querySelectorAll('.logo span, #startBtn, .title-bottom .row .round, #resTitle, .stage-ribbon span')) {
+    el.style.fontSize = '';
+    const box = el.parentElement.clientWidth * (el.closest('.logo') ? 0.94 : 1);
+    let fs = parseFloat(getComputedStyle(el).fontSize);
+    for (let i = 0; i < 30 && (el.scrollWidth > el.clientWidth + 1 || el.getBoundingClientRect().width > box) && fs > 9; i++) { fs *= 0.93; el.style.fontSize = fs + 'px'; }
+  }
+}
+window.addEventListener('resize', () => setTimeout(fitTexts, 50));
+document.fonts && document.fonts.ready.then(fitTexts);
+setTimeout(fitTexts, 0);
 $('templeBtn').addEventListener('click', () => { audio.init(); renderTemple(); show('templeScr', true); show('title', false); templeView = true; });
 $('templeClose').addEventListener('click', () => { show('templeScr', false); show('title', true); templeView = false; });
 // お寺の画面を開いている間は境内を見渡す。寄進した瞬間は建物へカメラが向かい、建物がせり上がる
@@ -428,9 +447,9 @@ async function shareRecord() {
   grd.addColorStop(0, 'rgba(20,8,2,.75)'); grd.addColorStop(0.35, 'rgba(20,8,2,.15)'); grd.addColorStop(0.62, 'rgba(20,8,2,.2)'); grd.addColorStop(1, 'rgba(20,8,2,.88)');
   g.fillStyle = grd; g.fillRect(0, 0, W, H);
   const gold = (y0, y1) => { const gg = g.createLinearGradient(0, y0, 0, y1); gg.addColorStop(0, '#fffbe0'); gg.addColorStop(0.45, '#ffd34a'); gg.addColorStop(0.6, '#e07a10'); gg.addColorStop(1, '#ffe9a0'); return gg; };
-  const font = (px) => `${px}px "Dela Gothic One", "Hiragino Sans", sans-serif`;
+  const font = (px) => `${px}px ${getComputedStyle(document.body).getPropertyValue('--font-display') || 'sans-serif'}`; // 言語に合った字体
   const txt = (s, y, px, fill, stroke = '#3a1200') => { g.font = font(px); g.textAlign = 'center'; g.lineWidth = px * 0.14; g.strokeStyle = stroke; g.lineJoin = 'round'; g.strokeText(s, W / 2, y); g.fillStyle = fill; g.fillText(s, W / 2, y); };
-  txt(t('logo1') + (lang === 'en' ? ' ' : '') + t('logo2'), 120, lang === 'en' ? 70 : 84, gold(60, 130));
+  txt(t('logo1') + (CJK.includes(lang) ? '' : ' ') + t('logo2'), 120, CJK.includes(lang) ? 84 : 70, gold(60, 130));
   const alt = Math.floor(G.maxAlt || altM());
   txt(t('resAlt'), 900, 34, '#ffe2a0');
   txt(`${alt.toLocaleString()}m`, 1010, 112, gold(910, 1020));
@@ -510,7 +529,8 @@ if (plugin('App')) {
     if (state === 'play') togglePause();
     else if (state === 'paused') resumeFromPause();
     else if (state === 'title') {
-      if (!$('how').classList.contains('hidden')) $('howClose').click();
+      if (!$('langScr').classList.contains('hidden')) show('langScr', false);
+      else if (!$('how').classList.contains('hidden')) $('howClose').click();
       else if (!$('templeScr').classList.contains('hidden')) { if (!buildCine) $('templeClose').click(); }
       else plugin('App').exitApp();
     } else if (state === 'result') plugin('App').exitApp();
@@ -620,7 +640,7 @@ function beginStage(i) {
   G.fever = false; G.feverCount = 0; G.stageMoney = 0; G.dai = 0; G.gori = 0; G.curse = 0;
   setModel(FORMS[G.form].lv);
   state = 'play';
-  $('stageName').textContent = stageLabel(i);
+  $('stageName').textContent = stageLabel(i); fitTexts();
   world.refreshEnv(STAGES[i].start);
   banner(`第${i + 1}天`, STAGES[i].name);
   audio.gong();
@@ -639,7 +659,7 @@ function segmentAt(alt) {
 function enterStage(i) {
   G.stage = i;
   setModel(G.dai > 0 ? 5 : FORMS[G.form].lv);
-  $('stageName').textContent = stageLabel(i);
+  $('stageName').textContent = stageLabel(i); fitTexts();
   world.refreshEnv(STAGES[i].start);
   audio.gong(); flash(0.35);
   shockwave(G.bx, G.by + 1, 0xfff0c0, 12);
@@ -1197,13 +1217,14 @@ function gameOver(reason = '') {
   const head = reason ? t('crowHit') : t('fell');
   $('resTitle').textContent = head;
   // 見出しは枠に収まる範囲でできるだけ大きく（文字数で決める）
-  $('resTitle').style.fontSize = `min(${Math.min(16, 88 / (head.length * (lang === 'en' ? 0.62 : 1)))}cqw, 64px)`;
+  $('resTitle').style.fontSize = `min(${Math.min(16, 88 / (head.length * (CJK.includes(lang) ? 1 : 0.62)))}cqw, 64px)`;
   $('resAlt').textContent = alt.toLocaleString() + 'm';
   $('resMoney').textContent = G.money.toLocaleString();
   $('resRibbon').textContent = t('rankLabel', { r: rank(alt) });
   $('resLines').innerHTML = [isBest ? `<b>${t('newBest')}</b>` : t('bestLine', { m: best.alt.toLocaleString() }), t('toTemple', { a: G.offer.toLocaleString(), w: temple.wallet.toLocaleString() }), G.revives ? t('revived', { n: G.revives }) : ''].filter(Boolean).join('<br>');
   $('resNext').textContent = t('again');
   show('result', true); show('hud', false);
+  fitTexts();
 }
 // 称号は到達高度で決まる
 function rank(alt) {

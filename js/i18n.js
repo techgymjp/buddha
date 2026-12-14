@@ -1,5 +1,28 @@
-// 日本語 / English
-// 言語は ?lang=ja|en → 保存した設定 → 端末の言語 の順で決める
+// 15 言語の文言。日本語・英語はこのファイル、ほかは js/lang/<コード>.js
+// 言語は ?lang=<コード> → 保存した設定 → 端末の言語 の順で決める（どれにも当たらなければ英語）
+import es from './lang/es.js?v=202612142218';
+import pt from './lang/pt.js?v=202612142218';
+import de from './lang/de.js?v=202612142218';
+import fr from './lang/fr.js?v=202612142218';
+import it from './lang/it.js?v=202612142218';
+import ko from './lang/ko.js?v=202612142218';
+import zh from './lang/zh.js?v=202612142218';
+import id from './lang/id.js?v=202612142218';
+import ru from './lang/ru.js?v=202612142218';
+import vi from './lang/vi.js?v=202612142218';
+import tr from './lang/tr.js?v=202612142218';
+import th from './lang/th.js?v=202612142218';
+import ar from './lang/ar.js?v=202612142218';
+
+// 言語の選択画面に並べる順と、その言語での名前
+export const LANGS = [
+  ['ja', '日本語'], ['en', 'English'], ['es', 'Español'], ['pt', 'Português'], ['de', 'Deutsch'],
+  ['fr', 'Français'], ['it', 'Italiano'], ['ko', '한국어'], ['zh', '繁體中文'], ['id', 'Bahasa Indonesia'],
+  ['ru', 'Русский'], ['vi', 'Tiếng Việt'], ['tr', 'Türkçe'], ['th', 'ไทย'], ['ar', 'العربية'],
+];
+const CODES = LANGS.map((l) => l[0]);
+// 漢字・かな・ハングルなど、単語の間に空白を入れない言語
+export const CJK = ['ja', 'zh', 'ko'];
 
 const DICT = {
   ja: {
@@ -8,7 +31,7 @@ const DICT = {
     catch: 'お金を吸い込め！<br>仏の力で天まで昇れ！',
     logo1: '空飛ぶ', logo2: '仏像',
     start: 'スタート', loading: '読み込み中 {p}%', finishing: '仕上げ中 {p}%',
-    howBtn: '遊び方', langBtn: 'English',
+    howBtn: '遊び方',
     soundOn: '♪ 音あり', soundOff: '× 音なし',
     bestTitle: '最高到達 {m}m',
     hudMax: '最高高度', hudBest: '👑 ベスト', hudAlt: '高度', hudRise: '上昇',
@@ -54,7 +77,7 @@ const DICT = {
     catch: 'Suck up the coins!<br>Ride Buddha power to heaven!',
     logo1: 'FLYING', logo2: 'BUDDHA',
     start: 'START', loading: 'Loading {p}%', finishing: 'Finishing {p}%',
-    howBtn: 'How to play', langBtn: '日本語',
+    howBtn: 'How to play',
     soundOn: '♪ Sound on', soundOff: '× Sound off',
     bestTitle: 'Best altitude {m}m',
     hudMax: 'Max', hudBest: '👑 Best', hudAlt: 'Alt.', hudRise: '↑',
@@ -94,13 +117,23 @@ const DICT = {
     reviveNote: 'Climb again from where you fell (once per game)', reviveWatch: '▶ Watch an ad to revive', reviveNext: 'Skip ({s})', reviveLoading: 'Loading ad…', reviveFail: 'The ad could not be loaded', revived: 'Revived {n}×',
     noglTitle: 'WebGL is not available', noglText: 'This game needs a browser that supports 3D graphics (WebGL).',
   },
+  es, pt, de, fr, it, ko, zh, id, ru, vi, tr, th, ar,
 };
 
+// 端末の言語コード（ja-JP, pt-BR, zh-Hant-TW, in など）をこのゲームの言語に合わせる
+function pick(code) {
+  if (!code) return null;
+  const c = code.toLowerCase().replace('_', '-');
+  if (c === 'in' || c.startsWith('in-')) return 'id'; // 古い Android のインドネシア語
+  const base = c.split('-')[0];
+  return CODES.includes(base) ? base : null;
+}
 function detect() {
-  const q = new URLSearchParams(location.search).get('lang');
-  if (q === 'ja' || q === 'en') return q;
-  try { const s = localStorage.getItem('flyingBuddha3d.lang'); if (s === 'ja' || s === 'en') return s; } catch (e) { /* ignore */ }
-  return (navigator.language || 'ja').toLowerCase().startsWith('ja') ? 'ja' : 'en';
+  const q = pick(new URLSearchParams(location.search).get('lang'));
+  if (q) return q;
+  try { const s = pick(localStorage.getItem('flyingBuddha3d.lang')); if (s) return s; } catch (e) { /* ignore */ }
+  for (const l of navigator.languages || [navigator.language]) { const p = pick(l); if (p) return p; }
+  return 'en';
 }
 
 export let lang = detect();
@@ -108,12 +141,14 @@ export let lang = detect();
 // 文字列を取り出す（{name} を差し込む）
 export function t(key, vars = {}) {
   let v = DICT[lang][key];
+  if (v == null) v = DICT[lang === 'ja' ? 'ja' : 'en'][key]; // 訳がなければ英語（日本語は日本語）
   if (v == null) v = DICT.ja[key];
   if (typeof v !== 'string') return v;
   return v.replace(/\{(\w+)\}/g, (_, k) => (vars[k] != null ? vars[k] : ''));
 }
 
 export function setLang(l) {
+  if (!CODES.includes(l)) return;
   lang = l;
   try { localStorage.setItem('flyingBuddha3d.lang', l); } catch (e) { /* ignore */ }
   applyStatic();
@@ -121,13 +156,16 @@ export function setLang(l) {
 
 // HTML の固定の文字を差し替える（data-i18n / data-i18n-html）
 export function applyStatic() {
-  document.documentElement.lang = lang;
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'; // アラビア語は右から左
   document.title = t('pageTitle');
   const desc = document.querySelector('meta[name="description"]'); if (desc) desc.content = t('pageDesc');
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
-  const pl = document.getElementById('privacyLink'); if (pl) pl.href = t('privacyUrl');
+  const pl = document.getElementById('privacyLink'); if (pl) pl.href = lang === 'ja' ? DICT.ja.privacyUrl : DICT.en.privacyUrl;
+  const lb = document.getElementById('langBtn'); if (lb) lb.textContent = '🌐 ' + LANGS.find((l) => l[0] === lang)[1];
   document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
   const rules = document.getElementById('rules');
   if (rules) rules.innerHTML = t('howRules').map((r) => `<li>${r}</li>`).join('');
-  document.body.classList.toggle('lang-en', lang === 'en');
+  for (const c of CODES) document.body.classList.toggle('lang-' + c, c === lang);
+  document.body.classList.toggle('lang-latin', !CJK.includes(lang) && lang !== 'th' && lang !== 'ar'); // ロゴを横長の字幅で組む言語
 }

@@ -26,7 +26,7 @@ if (APP) {
   // 取り除き忘れがあればビルドを止める
   const banned = [/web-only/, /__buddha/, /__audio/, /play\.google\.com/i, /Google Play/i, /storeLink/];
   const problems = [];
-  const files = ['index.html', ...fs.readdirSync(path.join(out, 'js')).map((n) => path.join('js', n))];
+  const files = ['index.html', ...fs.readdirSync(path.join(out, 'js')).map((n) => path.join('js', n)), ...fs.readdirSync(path.join(out, 'js', 'lang')).map((n) => path.join('js', 'lang', n))];
   for (const name of files) {
     const file = path.join(out, name), res = strip[path.extname(name)];
     if (!res || !fs.statSync(file).isFile()) continue;

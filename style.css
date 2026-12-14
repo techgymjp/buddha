@@ -2,6 +2,16 @@
 @font-face { font-family: "Dela Gothic One"; src: url("fonts/DelaGothicOne.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Zen Old Mincho"; src: url("fonts/ZenOldMincho-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Zen Old Mincho"; src: url("fonts/ZenOldMincho-Black.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+/* 韓国語・中国語（繁体字）・タイ語・アラビア語は Noto Sans。トルコ語・ベトナム語の本文は明朝体にない文字があるので Noto Sans */
+@font-face { font-family: "Buddha KR Display"; src: url("fonts/NotoSansKR-Black.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Buddha KR"; src: url("fonts/NotoSansKR-Bold.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Buddha TC Display"; src: url("fonts/NotoSansTC-Black.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Buddha TC"; src: url("fonts/NotoSansTC-Bold.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Buddha Thai Display"; src: url("fonts/NotoSansThai-Black.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Buddha Thai"; src: url("fonts/NotoSansThai-Bold.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Buddha Arabic Display"; src: url("fonts/NotoSansArabic-Black.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Buddha Arabic"; src: url("fonts/NotoSansArabic-Bold.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Buddha Latin"; src: url("fonts/NotoSans-Bold.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 :root {
   --gold-grad: linear-gradient(180deg, #fffbe0 0%, #ffe07a 30%, #f0a91e 52%, #b8650a 56%, #ffd864 80%, #fff2b0 100%);
   --panel: linear-gradient(180deg, rgba(40, 18, 4, .82), rgba(20, 8, 2, .82));
@@ -193,9 +203,9 @@ body { display: flex; align-items: center; justify-content: center; }
   box-shadow: 0 0 14px rgba(255, 60, 30, .9); animation: blink .18s infinite alternate; }
 
 /* English: Latin title and slightly smaller logo */
-.lang-en .logo span { font-size: clamp(44px, 15.5cqw, 92px); letter-spacing: .01em; }
-.lang-en .logo span:first-child { font-size: clamp(36px, 12.5cqw, 72px); }
-.lang-en .stage-ribbon { font-size: clamp(10px, 3cqw, 13px); }
+.lang-latin .logo span { font-size: clamp(44px, 15.5cqw, 92px); letter-spacing: .01em; }
+.lang-latin .logo span:first-child { font-size: clamp(36px, 12.5cqw, 72px); }
+.lang-latin .stage-ribbon { font-size: clamp(10px, 3cqw, 13px); }
 
 /* お寺（寄進）の画面 */
 .wallet { font-size: clamp(16px, 4.8cqw, 20px); font-weight: 900; color: #ffe2a0; }
@@ -239,3 +249,19 @@ body.with-banner .screen { padding-bottom: calc(66px + env(safe-area-inset-botto
 .store-link .gp { font-size: 20px; color: #34d27b; }
 .store-link small { display: block; font-size: 10px; letter-spacing: .04em; color: #ddd; }
 .store-link b { display: block; font-size: 15px; font-weight: 700; }
+
+/* ---------- 15 言語 ---------- */
+body.lang-ko { --font-display: "Buddha KR Display", sans-serif; --font-serif: "Buddha KR", sans-serif; }
+body.lang-zh { --font-display: "Buddha TC Display", sans-serif; --font-serif: "Buddha TC", sans-serif; }
+body.lang-th { --font-display: "Buddha Thai Display", sans-serif; --font-serif: "Buddha Thai", sans-serif; }
+body.lang-ar { --font-display: "Buddha Arabic Display", sans-serif; --font-serif: "Buddha Arabic", sans-serif; }
+body.lang-tr, body.lang-vi { --font-serif: "Buddha Latin", "Zen Old Mincho", serif; }
+/* タイ語・アラビア語は上下に飾りの付く文字があるので行間を広く */
+body.lang-th .logo, body.lang-ar .logo { line-height: 1.25; }
+body.lang-th, body.lang-ar { line-height: 1.5; }
+/* 言語の選択 */
+.langs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+.langs .round { padding: 9px 6px; font-size: clamp(13px, 3.8cqw, 16px); white-space: nowrap; }
+.langs .round.sel { background: linear-gradient(180deg, #ffe7a0, #e0a020); color: #3a1600; }
+#langScr .card { max-height: 86cqh; overflow-y: auto; }
+#langBtn { min-width: 0; }
