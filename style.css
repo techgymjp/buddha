@@ -41,7 +41,7 @@ body { display: flex; align-items: center; justify-content: center; }
 #hud { position: absolute; left: 0; right: 0; top: 0; padding: max(8px, env(safe-area-inset-top)) 10px 0; pointer-events: none; z-index: 5; }
 .hud-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 .plate {
-  background: var(--panel); border: 2px solid var(--edge); border-radius: 12px; padding: 4px 10px 5px; min-width: 0; flex: 1 1 0; max-width: 150px;
+  background: var(--panel); border: 2px solid var(--edge); border-radius: 12px; padding: 4px 10px 5px; min-width: 29cqw; flex: 1 1 0; max-width: 150px;
   box-shadow: inset 0 0 0 1px rgba(255, 230, 150, .25), 0 3px 10px rgba(0, 0, 0, .45);
 }
 .plate.right { text-align: right; }
@@ -53,7 +53,8 @@ body { display: flex; align-items: center; justify-content: center; }
 .plate .sub { font-size: clamp(9px, 2.8cqw, 11px); color: #ffe9c0; }
 .plate .sub b { font-family: var(--font-display); font-weight: normal; color: #fff; font-size: 13px; }
 .stage-ribbon {
-  margin-top: 6px; padding: 5px 12px; font-weight: 900; font-size: clamp(11px, 3.3cqw, 14px); white-space: nowrap; color: #4a1c00; flex: none;
+  margin-top: 6px; padding: 5px 12px; font-weight: 900; font-size: clamp(11px, 3.3cqw, 14px); white-space: nowrap; color: #4a1c00; flex: 0 1 auto; min-width: 0;
+  max-width: 34cqw; overflow: hidden; text-overflow: ellipsis; text-align: center; /* 長いステージ名でも左右の数字を削らない */
   background: linear-gradient(180deg, #fff1b0, #f2b63c 55%, #c47d12); border-radius: 4px;
   clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%);
   box-shadow: 0 2px 6px rgba(0, 0, 0, .4);
@@ -205,7 +206,7 @@ body { display: flex; align-items: center; justify-content: center; }
 /* English: Latin title and slightly smaller logo */
 .lang-latin .logo span { font-size: clamp(44px, 15.5cqw, 92px); letter-spacing: .01em; }
 .lang-latin .logo span:first-child { font-size: clamp(36px, 12.5cqw, 72px); }
-.lang-latin .stage-ribbon { font-size: clamp(10px, 3cqw, 13px); }
+.lang-latin .stage-ribbon, .lang-th .stage-ribbon, .lang-ar .stage-ribbon { font-size: clamp(9px, 2.7cqw, 12px); white-space: normal; line-height: 1.15; padding: 3px 12px; }
 
 /* お寺（寄進）の画面 */
 .wallet { font-size: clamp(16px, 4.8cqw, 20px); font-weight: 900; color: #ffe2a0; }
@@ -255,7 +256,7 @@ body.lang-ko { --font-display: "Buddha KR Display", sans-serif; --font-serif: "B
 body.lang-zh { --font-display: "Buddha TC Display", sans-serif; --font-serif: "Buddha TC", sans-serif; }
 body.lang-th { --font-display: "Buddha Thai Display", sans-serif; --font-serif: "Buddha Thai", sans-serif; }
 body.lang-ar { --font-display: "Buddha Arabic Display", sans-serif; --font-serif: "Buddha Arabic", sans-serif; }
-body.lang-tr, body.lang-vi { --font-serif: "Buddha Latin", "Zen Old Mincho", serif; }
+body.lang-tr, body.lang-vi, body.lang-ru { --font-serif: "Buddha Latin", "Zen Old Mincho", serif; } /* 明朝体のキリル文字は全角幅で間延びするので、ロシア語も Noto Sans */
 /* タイ語・アラビア語は上下に飾りの付く文字があるので行間を広く */
 body.lang-th .logo, body.lang-ar .logo { line-height: 1.25; }
 body.lang-th, body.lang-ar { line-height: 1.5; }

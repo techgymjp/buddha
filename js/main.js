@@ -381,11 +381,13 @@ $('langList').addEventListener('click', (e) => {
 });
 // 言語によって長さが違う見出し・ボタンを、枠に収まるまで縮める
 function fitTexts() {
-  for (const el of document.querySelectorAll('.logo span, #startBtn, .title-bottom .row .round, #resTitle, .stage-ribbon span')) {
+  const textW = (el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; };
+  for (const el of document.querySelectorAll('.logo span, #startBtn, .title-bottom .row .round, .stage-ribbon span')) {
     el.style.fontSize = '';
-    const box = el.parentElement.clientWidth * (el.closest('.logo') ? 0.94 : 1);
+    const logo = el.closest('.logo');
+    const over = () => (logo ? textW(el) > logo.clientWidth * 0.94 : el.scrollWidth > el.clientWidth + 1);
     let fs = parseFloat(getComputedStyle(el).fontSize);
-    for (let i = 0; i < 30 && (el.scrollWidth > el.clientWidth + 1 || el.getBoundingClientRect().width > box) && fs > 9; i++) { fs *= 0.93; el.style.fontSize = fs + 'px'; }
+    for (let i = 0; i < 30 && over() && fs > 9; i++) { fs *= 0.93; el.style.fontSize = fs + 'px'; }
   }
 }
 window.addEventListener('resize', () => setTimeout(fitTexts, 50));
@@ -1224,7 +1226,6 @@ function gameOver(reason = '') {
   $('resLines').innerHTML = [isBest ? `<b>${t('newBest')}</b>` : t('bestLine', { m: best.alt.toLocaleString() }), t('toTemple', { a: G.offer.toLocaleString(), w: temple.wallet.toLocaleString() }), G.revives ? t('revived', { n: G.revives }) : ''].filter(Boolean).join('<br>');
   $('resNext').textContent = t('again');
   show('result', true); show('hud', false);
-  fitTexts();
 }
 // 称号は到達高度で決まる
 function rank(alt) {
