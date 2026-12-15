@@ -4,10 +4,10 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { buildBuddha, buildSkin, makeCoinMesh, makeCrow, glowTexture, dotTexture } from './models.js?v=202612142218';
-import { World, UNIT_M, ALT_M, makeLightPillars } from './world.js?v=202612142218';
-import { t, lang, setLang, applyStatic, LANGS, CJK } from './i18n.js?v=202612142218';
-import { AudioEngine } from './audio.js?v=202612142218';
+import { buildBuddha, buildSkin, makeCoinMesh, makeCrow, glowTexture, dotTexture } from './models.js?v=202612150757';
+import { World, UNIT_M, ALT_M, makeLightPillars } from './world.js?v=202612150757';
+import { t, lang, setLang, applyStatic, LANGS, CJK } from './i18n.js?v=202612150757';
+import { AudioEngine } from './audio.js?v=202612150757';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -1219,7 +1219,7 @@ function gameOver(reason = '') {
   const head = reason ? t('crowHit') : t('fell');
   $('resTitle').textContent = head;
   // 見出しは枠に収まる範囲でできるだけ大きく（文字数で決める）
-  $('resTitle').style.fontSize = `min(${Math.min(16, 88 / (head.length * (CJK.includes(lang) ? 1 : 0.62)))}cqw, 64px)`;
+  $('resTitle').style.fontSize = `min(${Math.min(16, 88 / (head.length * (CJK.includes(lang) ? 1 : 0.72)))}cqw, 64px)`;
   $('resAlt').textContent = alt.toLocaleString() + 'm';
   $('resMoney').textContent = G.money.toLocaleString();
   $('resRibbon').textContent = t('rankLabel', { r: rank(alt) });

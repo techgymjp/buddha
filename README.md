@@ -98,7 +98,8 @@
 - `js/models.js` … 仏像（5形態）・硬貨・カラスの3Dモデルと質感（画像素材なし、テクスチャはプログラムで生成）
 - `js/world.js` … 空・光・雲・寺院・山・雲海・極楽浄土
 - `js/audio.js` … BGMと効果音の合成
-- `js/i18n.js` … 日本語 / English の文言
+- `js/i18n.js` … 文言（日本語・英語）と言語の選び方。ほかの 13 言語は `js/lang/<コード>.js`
+- 対応言語（15）：日本語・英語・スペイン語・ポルトガル語・ドイツ語・フランス語・イタリア語・韓国語・中国語（繁体字）・インドネシア語・ロシア語・ベトナム語・トルコ語・タイ語・アラビア語（右から左）。端末の言語で自動で選び、タイトルの 🌐 ボタンか `?lang=<コード>` で切り替え
 - `vendor/` … [three.js](https://threejs.org/) r170（MIT ライセンス、`vendor/THREE_LICENSE`）
 - `fonts/` … 同梱フォント（Dela Gothic One・Zen Old Mincho。ゲームで使う文字だけに絞ったもの、SIL Open Font License）
 - `js/ads.js` … Google AdMob の広告（Android アプリのときだけ動く。Web 版では何もしない）
