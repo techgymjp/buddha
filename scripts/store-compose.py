@@ -109,7 +109,7 @@ def forms_art(im, g):
         im.alpha_composite(a.resize((w, h), Image.LANCZOS), (int(cx - w / 2), int(cy - h / 2)))
         label = f'Lv.{lv + 1} {names[lv]}' if g != 'ar' else f'{names[lv]} Lv.{lv + 1}'
         f = fb
-        while tw(f, label, g) > 470 and f.size > 24: f = font(BODY.get(g, 'NotoSans700.ttf'), f.size - 2)
+        while tw(f, label, g) > 400 and f.size > 22: f = font(BODY.get(g, 'NotoSans700.ttf'), f.size - 2)  # 隣の名前と重ならない幅
         t = tw(f, label, g); y = cy + h / 2 + 10
         d.rounded_rectangle((cx - t / 2 - 18, y - 6, cx + t / 2 + 18, y + f.size * 1.45), 30, fill=(40, 14, 4, 215), outline=(255, 210, 110, 255), width=3)
         d.text((cx - t / 2, y), label, font=f, fill=(255, 236, 190), direction='rtl' if g == 'ar' else None, language=g)
