@@ -1,0 +1,173 @@
+{
+ "_note": "Google Play に登録済みのアプリ名（2026-12-17 にストアのページから取得。フィーチャーグラフィックにそのまま使う）",
+ "titles": {
+  "ja-JP": "空飛ぶ仏像：大仏が天まで昇る3Dアクションゲーム",
+  "en-US": "Flying Buddha: Sky Climb 3D",
+  "es-419": "Buda volador: ascenso 3D",
+  "pt-BR": "Buda Voador: Subida ao Céu 3D",
+  "de-DE": "Fliegender Buddha: Aufstieg 3D",
+  "fr-FR": "Bouddha volant : ascension 3D",
+  "it-IT": "Buddha volante: ascesa 3D",
+  "ko-KR": "날아라 불상: 3D 하늘 오르기",
+  "zh-TW": "飛天佛像：3D登天大佛",
+  "id": "Buddha Terbang: Naik ke Langit",
+  "ru-RU": "Летающий Будда: подъём 3D",
+  "vi": "Phật Bay: Leo Trời 3D",
+  "tr-TR": "Uçan Buda: Göğe Tırmanış 3D",
+  "th": "พระพุทธรูปบินได้: ขึ้นฟ้า 3D",
+  "ar": "بوذا الطائر: صعود السماء 3D"
+ },
+ "_captions": "スクリーンショット 1〜8 枚目の見出し（1 枚 1 文）",
+ "captions": {
+  "ja-JP": [
+   "お金を吸い込め！仏の力で天まで昇れ！",
+   "左右に動かすだけで、硬貨を吸って急上昇",
+   "カラスは上から踏んで大ジャンプ",
+   "巨大な黄金の大仏に変身！",
+   "昇るほど世界が変わる、目指せ極楽浄土",
+   "木彫りから黄金の大仏へ、5段階に進化",
+   "賽銭でお寺を建立し、仏像を集めよう",
+   "最高到達高度に挑戦して称号を目指そう"
+  ],
+  "en-US": [
+   "Suck up coins and soar to heaven!",
+   "Just move left and right to rise",
+   "Stomp crows from above for a big jump",
+   "Become a giant golden Buddha!",
+   "Rise through the heavens to the Pure Land",
+   "Evolve from wood to a golden Great Buddha",
+   "Build your temple with offerings",
+   "Climb higher and earn a holy title"
+  ],
+  "es-419": [
+   "¡Absorbe monedas y vuela hasta el cielo!",
+   "Solo muévete a izquierda y derecha para subir",
+   "Pisa a los cuervos desde arriba para saltar alto",
+   "¡Conviértete en un Buda dorado gigante!",
+   "Asciende por los cielos hasta la Tierra Pura",
+   "Evoluciona de madera a Gran Buda dorado",
+   "Construye tu templo con ofrendas",
+   "Sube más alto y gana un título sagrado"
+  ],
+  "pt-BR": [
+   "Sugue moedas e voe até o céu!",
+   "Só mova para a esquerda e a direita para subir",
+   "Pise nos corvos por cima para um grande salto",
+   "Vire um Buda dourado gigante!",
+   "Suba pelos céus até a Terra Pura",
+   "Evolua de madeira a Grande Buda dourado",
+   "Construa seu templo com oferendas",
+   "Suba mais alto e ganhe um título sagrado"
+  ],
+  "de-DE": [
+   "Sauge Münzen auf und flieg in den Himmel!",
+   "Einfach nach links und rechts bewegen und aufsteigen",
+   "Spring von oben auf Krähen für einen Riesensprung",
+   "Werde ein riesiger goldener Buddha!",
+   "Steig durch die Himmel bis ins Reine Land",
+   "Vom Holz-Buddha zum goldenen Großen Buddha",
+   "Baue mit Opfergaben deinen Tempel",
+   "Steig höher und verdiene einen heiligen Titel"
+  ],
+  "fr-FR": [
+   "Aspire les pièces et monte jusqu’au ciel !",
+   "Déplace-toi à gauche et à droite pour monter",
+   "Saute sur les corbeaux pour rebondir haut",
+   "Deviens un Bouddha doré géant !",
+   "Traverse les cieux jusqu’à la Terre pure",
+   "Du Bouddha en bois au Grand Bouddha doré",
+   "Construis ton temple avec les offrandes",
+   "Monte plus haut et gagne un titre sacré"
+  ],
+  "it-IT": [
+   "Aspira le monete e vola fino al cielo!",
+   "Muoviti a destra e sinistra per salire",
+   "Salta sui corvi dall’alto per un grande balzo",
+   "Diventa un gigantesco Buddha d’oro!",
+   "Sali attraverso i cieli fino alla Terra Pura",
+   "Dal Buddha di legno al Grande Buddha d’oro",
+   "Costruisci il tuo tempio con le offerte",
+   "Sali più in alto e ottieni un titolo sacro"
+  ],
+  "ko-KR": [
+   "동전을 빨아들여 하늘까지 올라가자!",
+   "좌우로 움직이기만 하면 쑥쑥 상승",
+   "까마귀를 위에서 밟아 크게 점프",
+   "거대한 황금 대불로 변신!",
+   "오를수록 바뀌는 세계, 극락정토까지",
+   "목조 불상에서 황금 대불로 진화",
+   "시주로 절을 세우자",
+   "최고 고도에 도전해 칭호를 얻자"
+  ],
+  "zh-TW": [
+   "吸進錢幣，靠佛力飛上天！",
+   "只要左右移動，吸錢幣急速上升",
+   "從上方踩烏鴉，大跳躍",
+   "變身巨大黃金大佛！",
+   "越飛越高，一路飛向極樂淨土",
+   "從木雕佛像進化成黃金大佛",
+   "用香油錢建造你的寺院",
+   "挑戰最高高度，贏得稱號"
+  ],
+  "id": [
+   "Sedot koin dan terbang ke surga!",
+   "Cukup geser kiri dan kanan untuk naik",
+   "Injak gagak dari atas untuk lompatan besar",
+   "Berubah jadi Buddha emas raksasa!",
+   "Naik melewati langit menuju Tanah Suci",
+   "Berevolusi dari kayu ke Buddha Agung emas",
+   "Bangun kuilmu dengan persembahan",
+   "Naik lebih tinggi dan raih gelar suci"
+  ],
+  "ru-RU": [
+   "Втягивай монеты и взлетай до небес!",
+   "Просто двигайся влево и вправо, чтобы взлетать",
+   "Прыгай на ворон сверху — высокий прыжок",
+   "Стань гигантским золотым Буддой!",
+   "Поднимайся сквозь небеса в Чистую землю",
+   "От деревянного до золотого Великого Будды",
+   "Строй свой храм на подношения",
+   "Поднимайся выше и получай святой титул"
+  ],
+  "vi": [
+   "Hút tiền xu và bay lên tận trời!",
+   "Chỉ cần di chuyển trái phải để bay lên",
+   "Giẫm quạ từ trên xuống để nhảy thật cao",
+   "Hóa thân thành Đại Phật vàng khổng lồ!",
+   "Bay qua các tầng trời đến Cõi Tịnh Độ",
+   "Tiến hóa từ tượng gỗ thành Đại Phật vàng",
+   "Xây chùa bằng tiền công đức",
+   "Bay cao hơn và nhận danh hiệu linh thiêng"
+  ],
+  "tr-TR": [
+   "Paraları çek ve cennete yüksel!",
+   "Yükselmek için sadece sağa sola kaydır",
+   "Kargalara üstten bas, yüksek zıpla",
+   "Dev bir altın Buda’ya dönüş!",
+   "Göklerden geçip Saf Diyar’a yüksel",
+   "Ahşaptan altın Büyük Buda’ya evrimleş",
+   "Bağışlarla tapınağını inşa et",
+   "Daha yükseğe çık, kutsal bir unvan kazan"
+  ],
+  "th": [
+   "ดูดเหรียญแล้วลอยขึ้นสู่สวรรค์!",
+   "แค่เลื่อนซ้ายขวาก็ลอยสูงขึ้น",
+   "เหยียบอีกาจากด้านบนเพื่อกระโดดสูง",
+   "แปลงร่างเป็นพระใหญ่ทองคำยักษ์!",
+   "ยิ่งสูงโลกยิ่งเปลี่ยน สู่แดนสุขาวดี",
+   "วิวัฒนาการจากพระไม้สู่พระใหญ่ทองคำ",
+   "สร้างวัดด้วยเงินทำบุญ",
+   "ไต่ให้สูงขึ้นและรับฉายาศักดิ์สิทธิ์"
+  ],
+  "ar": [
+   "اجمع العملات وحلّق إلى السماء!",
+   "فقط حرّك يمينًا ويسارًا لتصعد",
+   "اقفز على الغربان من الأعلى لقفزة كبيرة",
+   "تحوّل إلى بوذا ذهبي عملاق!",
+   "اصعد عبر السماوات إلى الأرض الطاهرة",
+   "تطوّر من تمثال خشبي إلى بوذا ذهبي عظيم",
+   "ابنِ معبدك بالقرابين",
+   "اصعد أعلى واكسب لقبًا مقدسًا"
+  ]
+ }
+}
