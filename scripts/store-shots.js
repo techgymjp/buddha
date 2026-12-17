@@ -23,6 +23,7 @@ const NAMES = ['1-title', '2-temple', '3-clouds', '4-giant', '5-pureland', '7-te
     await p.waitForFunction(() => !document.querySelector('#startBtn').disabled, null, { timeout: 300000 });
     const shot = (n) => p.screenshot({ path: `${OUT}/${L}-${n}.png`, timeout: 300000 });
     const raf = () => p.evaluate(() => new Promise((r) => requestAnimationFrame(() => r())));
+    await p.evaluate(() => { const a = document.getElementById('storeLink'); if (a) a.remove(); }); // Web 版だけの Google Play へのリンクはアプリにないので写さない
     await p.waitForTimeout(10000); await shot('1-title');
     await p.click('#templeBtn', { force: true }); await p.waitForTimeout(15000); await shot('7-templeScr');
     await p.click('#templeClose', { force: true }); await p.waitForTimeout(500);
