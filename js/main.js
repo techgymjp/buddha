@@ -4,10 +4,10 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { buildBuddha, buildSkin, makeCoinMesh, makeCrow, glowTexture, dotTexture } from './models.js?v=202612172251';
-import { World, UNIT_M, ALT_M, makeLightPillars } from './world.js?v=202612172251';
-import { t, lang, setLang, applyStatic, LANGS, CJK } from './i18n.js?v=202612172251';
-import { AudioEngine } from './audio.js?v=202612172251';
+import { buildBuddha, buildSkin, makeCoinMesh, makeCrow, glowTexture, dotTexture } from './models.js?v=202612251150';
+import { World, UNIT_M, ALT_M, makeLightPillars } from './world.js?v=202612251150';
+import { t, lang, setLang, applyStatic, LANGS, CJK } from './i18n.js?v=202612251150';
+import { AudioEngine } from './audio.js?v=202612251150';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -460,7 +460,8 @@ async function shareRecord() {
   txt(SITE_URL.replace(/^https:\/\//, '').replace(/\/$/, ''), 1230, 26, '#ffd890');
   const blob = await new Promise((res) => c.toBlob(res, 'image/png'));
   const file = new File([blob], 'flying-buddha.png', { type: 'image/png' });
-  const text = t('shareText', { m: alt.toLocaleString(), r: rank(alt) }) + (G.revives ? ' ' + t('revived', { n: G.revives }) : '');
+  let text = t('shareText', { m: alt.toLocaleString(), r: rank(alt) }) + (G.revives ? ' ' + t('revived', { n: G.revives }) : '');
+  if (!/#techgym\b/i.test(text)) text += ' #techgym'; // どの言語の共有文にもハッシュタグを 1 つだけ付ける
   const nativeShare = plugin('Share');
   if (nativeShare) { try { await nativeShare.share({ title: t('pageTitle'), text, url: SITE_URL, dialogTitle: t('share') }); } catch (e) { /* キャンセル */ } return; }
   try {
@@ -481,7 +482,7 @@ function togglePause() {
 const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 const plugin = (name) => (NATIVE && window.Capacitor.Plugins ? window.Capacitor.Plugins[name] : null);
 const Ads = window.Ads || { available: false, canReward: false, showing: false, privacyOptionsRequired: false, initDone: Promise.resolve(), showInterstitial: async () => {}, showRewarded: async () => 'unavailable', setBanner() {}, showPrivacyOptions: async () => {} };
-const SITE_URL = 'https://techgym.jp/column/claude-code-game-buddha/'; // シェアで紹介するページ
+const SITE_URL = 'https://techgymjp.github.io/buddha/'; // シェアで紹介するページ（Web 版ゲーム。GitHub Pages）
 // 広告の表示中は音を止める（ads.js から呼ばれる）
 window.AppSound = {
   suspend() { if (audio.ctx && audio.ctx.state === 'running') audio.ctx.suspend(); },

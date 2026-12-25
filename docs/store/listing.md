@@ -156,7 +156,7 @@ Calm sitar and singing-bowl music generated live in the game.
 | アプリのカテゴリ | ゲーム → アクション（または カジュアル） |
 | タグ | アクション、カジュアル、シングルプレイヤー、スタイライズ、オフライン |
 | 連絡先メールアドレス | （TECH GYM の窓口） |
-| ウェブサイト | https://techgym.jp/column/claude-code-game-buddha/ |
+| ウェブサイト | https://techgymjp.github.io/buddha/ |
 | プライバシーポリシー | https://techgym.jp/privacy-policy/ |
 | 広告 | 含む（AdMob：バナー・インタースティシャル・リワード） |
 | ターゲットユーザー | 13 歳以上 |

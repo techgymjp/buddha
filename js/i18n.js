@@ -1,18 +1,18 @@
 // 15 言語の文言。日本語・英語はこのファイル、ほかは js/lang/<コード>.js
 // 言語は ?lang=<コード> → 保存した設定 → 端末の言語 の順で決める（どれにも当たらなければ英語）
-import es from './lang/es.js?v=202612172251';
-import pt from './lang/pt.js?v=202612172251';
-import de from './lang/de.js?v=202612172251';
-import fr from './lang/fr.js?v=202612172251';
-import it from './lang/it.js?v=202612172251';
-import ko from './lang/ko.js?v=202612172251';
-import zh from './lang/zh.js?v=202612172251';
-import id from './lang/id.js?v=202612172251';
-import ru from './lang/ru.js?v=202612172251';
-import vi from './lang/vi.js?v=202612172251';
-import tr from './lang/tr.js?v=202612172251';
-import th from './lang/th.js?v=202612172251';
-import ar from './lang/ar.js?v=202612172251';
+import es from './lang/es.js?v=202612251150';
+import pt from './lang/pt.js?v=202612251150';
+import de from './lang/de.js?v=202612251150';
+import fr from './lang/fr.js?v=202612251150';
+import it from './lang/it.js?v=202612251150';
+import ko from './lang/ko.js?v=202612251150';
+import zh from './lang/zh.js?v=202612251150';
+import id from './lang/id.js?v=202612251150';
+import ru from './lang/ru.js?v=202612251150';
+import vi from './lang/vi.js?v=202612251150';
+import tr from './lang/tr.js?v=202612251150';
+import th from './lang/th.js?v=202612251150';
+import ar from './lang/ar.js?v=202612251150';
 
 // 言語の選択画面に並べる順と、その言語での名前
 export const LANGS = [
