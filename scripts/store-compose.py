@@ -9,9 +9,9 @@ RAW, ART, FONTS = sys.argv[1:4]
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 OUT = os.path.join(ROOT, 'docs/store/play')
 TEXT = json.load(open(os.path.join(OUT, 'store-text.json'), encoding='utf-8'))
-GAME = {'ja-JP': 'ja', 'en-US': 'en', 'es-419': 'es', 'pt-BR': 'pt', 'de-DE': 'de', 'fr-FR': 'fr', 'it-IT': 'it', 'ko-KR': 'ko', 'zh-TW': 'zh', 'id': 'id', 'ru-RU': 'ru', 'vi': 'vi', 'tr-TR': 'tr', 'th': 'th', 'ar': 'ar'}
-DISPLAY = {'ko': 'NotoSansKR.ttf', 'zh': 'NotoSansTC.ttf', 'th': 'NotoSansThai.ttf', 'ar': 'NotoSansArabic.ttf'}  # それ以外は Dela Gothic One
-BODY = {'ja': 'Zen700.ttf', 'ko': 'NotoSansKR700.ttf', 'zh': 'NotoSansTC700.ttf', 'th': 'NotoSansThai700.ttf', 'ar': 'NotoSansArabic700.ttf'}  # それ以外は Noto Sans
+GAME = {'ja-JP': 'ja', 'en-US': 'en', 'es-419': 'es', 'pt-BR': 'pt', 'de-DE': 'de', 'fr-FR': 'fr', 'it-IT': 'it', 'ko-KR': 'ko', 'zh-TW': 'zh', 'id': 'id', 'ru-RU': 'ru', 'vi': 'vi', 'tr-TR': 'tr', 'th': 'th', 'ar': 'ar', 'my-MM': 'my'}
+DISPLAY = {'ko': 'NotoSansKR.ttf', 'zh': 'NotoSansTC.ttf', 'th': 'NotoSansThai.ttf', 'ar': 'NotoSansArabic.ttf', 'my': 'NotoSansMyanmar.ttf'}  # それ以外は Dela Gothic One
+BODY = {'ja': 'Zen700.ttf', 'ko': 'NotoSansKR700.ttf', 'zh': 'NotoSansTC700.ttf', 'th': 'NotoSansThai700.ttf', 'ar': 'NotoSansArabic700.ttf', 'my': 'NotoSansMyanmar700.ttf'}  # それ以外は Noto Sans
 NOSPACE = {'ja', 'zh', 'th'}
 SHOTS = ['1-title', '2-temple', '3-clouds', '4-giant', '5-pureland', '6-forms', '7-templeScr', '8-result']
 
@@ -62,7 +62,7 @@ def gold_text(img, text, center, size, g, maxw, maxlines=2, fontpath=None, gold=
         f = font(fp, size); lines = wrap(text, g, f, maxw)
         if (len(lines) <= maxlines and max(tw(f, l, g) for l in lines) <= maxw) or size < 24: break
         size -= 2
-    st = max(3, size // 9); lh = int(size * (1.32 if g in ('th', 'ar', 'vi') else 1.18))
+    st = max(3, size // 9); lh = int(size * (1.5 if g == 'my' else 1.32 if g in ('th', 'ar', 'vi') else 1.18))
     W = int(max(tw(f, l, g) for l in lines)) + st * 6; H = lh * len(lines) + st * 6 + int(size * 0.3)
     mask = Image.new('L', (W, H), 0); sm = Image.new('L', (W, H), 0); dm, ds = ImageDraw.Draw(mask), ImageDraw.Draw(sm)
     kw = dict(font=f, direction='rtl' if g == 'ar' else None, language=g)
