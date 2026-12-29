@@ -1,24 +1,25 @@
-// 15 言語の文言。日本語・英語はこのファイル、ほかは js/lang/<コード>.js
+// 16 言語の文言。日本語・英語はこのファイル、ほかは js/lang/<コード>.js
 // 言語は ?lang=<コード> → 保存した設定 → 端末の言語 の順で決める（どれにも当たらなければ英語）
-import es from './lang/es.js?v=202612251150';
-import pt from './lang/pt.js?v=202612251150';
-import de from './lang/de.js?v=202612251150';
-import fr from './lang/fr.js?v=202612251150';
-import it from './lang/it.js?v=202612251150';
-import ko from './lang/ko.js?v=202612251150';
-import zh from './lang/zh.js?v=202612251150';
-import id from './lang/id.js?v=202612251150';
-import ru from './lang/ru.js?v=202612251150';
-import vi from './lang/vi.js?v=202612251150';
-import tr from './lang/tr.js?v=202612251150';
-import th from './lang/th.js?v=202612251150';
-import ar from './lang/ar.js?v=202612251150';
+import es from './lang/es.js?v=202612290904';
+import pt from './lang/pt.js?v=202612290904';
+import de from './lang/de.js?v=202612290904';
+import fr from './lang/fr.js?v=202612290904';
+import it from './lang/it.js?v=202612290904';
+import ko from './lang/ko.js?v=202612290904';
+import zh from './lang/zh.js?v=202612290904';
+import id from './lang/id.js?v=202612290904';
+import ru from './lang/ru.js?v=202612290904';
+import vi from './lang/vi.js?v=202612290904';
+import tr from './lang/tr.js?v=202612290904';
+import th from './lang/th.js?v=202612290904';
+import ar from './lang/ar.js?v=202612290904';
+import my from './lang/my.js?v=202612290904';
 
 // 言語の選択画面に並べる順と、その言語での名前
 export const LANGS = [
   ['ja', '日本語'], ['en', 'English'], ['es', 'Español'], ['pt', 'Português'], ['de', 'Deutsch'],
   ['fr', 'Français'], ['it', 'Italiano'], ['ko', '한국어'], ['zh', '繁體中文'], ['id', 'Bahasa Indonesia'],
-  ['ru', 'Русский'], ['vi', 'Tiếng Việt'], ['tr', 'Türkçe'], ['th', 'ไทย'], ['ar', 'العربية'],
+  ['ru', 'Русский'], ['vi', 'Tiếng Việt'], ['tr', 'Türkçe'], ['th', 'ไทย'], ['ar', 'العربية'], ['my', 'မြန်မာ'],
 ];
 const CODES = LANGS.map((l) => l[0]);
 // 漢字・かな・ハングルなど、単語の間に空白を入れない言語
@@ -117,7 +118,7 @@ const DICT = {
     reviveNote: 'Climb again from where you fell (once per game)', reviveWatch: '▶ Watch an ad to revive', reviveNext: 'Skip ({s})', reviveLoading: 'Loading ad…', reviveFail: 'The ad could not be loaded', revived: 'Revived {n}×',
     noglTitle: 'WebGL is not available', noglText: 'This game needs a browser that supports 3D graphics (WebGL).',
   },
-  es, pt, de, fr, it, ko, zh, id, ru, vi, tr, th, ar,
+  es, pt, de, fr, it, ko, zh, id, ru, vi, tr, th, ar, my,
 };
 
 // 端末の言語コード（ja-JP, pt-BR, zh-Hant-TW, in など）をこのゲームの言語に合わせる
@@ -167,5 +168,5 @@ export function applyStatic() {
   const rules = document.getElementById('rules');
   if (rules) rules.innerHTML = t('howRules').map((r) => `<li>${r}</li>`).join('');
   for (const c of CODES) document.body.classList.toggle('lang-' + c, c === lang);
-  document.body.classList.toggle('lang-latin', !CJK.includes(lang) && lang !== 'th' && lang !== 'ar'); // ロゴを横長の字幅で組む言語
+  document.body.classList.toggle('lang-latin', !CJK.includes(lang) && !['th', 'ar', 'my'].includes(lang)); // ロゴを横長の字幅で組む言語
 }
